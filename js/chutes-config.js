@@ -61,6 +61,52 @@ const CHUTES_CONFIG = {
         filtro: function (name) { return name.indexOf("sup") !== -1 || name.indexOf("ant") !== -1; }
       }
     ]
+  },
+
+  // ---------------- CHUTE CV-202 ----------------
+  // Usa el mismo modelo 3D que CV-201 por ahora (misma geometria de prueba).
+  // Cuando tengas el modelo real de la CV-202, solo reemplaza models/CV202.glb
+  // y ajusta el "match" de las categorias si los nombres de las piezas cambian.
+  CV202: {
+    nombre: "Chute de alimentacion CV-202",
+    ot: "PENDIENTE",
+    otNombre: "Reemplazar con el nombre real de la actividad",
+    modelo: "models/CV202.glb",
+
+    categorias: [
+      {
+        key: "placas",
+        label: "Placas guia",
+        match: function (name) { return name.indexOf("Pg-") === 0; },
+        estados: [
+          { name: "No inspeccionado", color: 0xD9D7CF },
+          { name: "Cambio", color: 0x639922 },
+          { name: "Volteo", color: 0xE24B4A },
+          { name: "Proxima mantencion", color: 0xFAC775 }
+        ]
+      },
+      {
+        key: "estructura",
+        label: "Estructura",
+        match: function (name) { return name.indexOf("Pm-") === 0; },
+        estados: [
+          { name: "No inspeccionado", color: 0x8B95A1 },
+          { name: "Cambio", color: 0x639922 },
+          { name: "Proximo a cambio", color: 0xFAC775 }
+        ]
+      }
+    ],
+
+    vistasReporte: [
+      { titulo: "Placas guia - pared izquierda", tipo: "pared", sideSign: -1, categoria: "placas" },
+      { titulo: "Placas guia - pared derecha", tipo: "pared", sideSign: 1, categoria: "placas" },
+      { titulo: "Estructura - pared izquierda", tipo: "pared", sideSign: -1, categoria: "estructura" },
+      { titulo: "Estructura - pared derecha", tipo: "pared", sideSign: 1, categoria: "estructura" },
+      {
+        titulo: "Estructura - zona central (vista isometrica)", tipo: "isometrica", categoria: "estructura",
+        filtro: function (name) { return name.indexOf("sup") !== -1 || name.indexOf("ant") !== -1; }
+      }
+    ]
   }
 
   // ---------------- EJEMPLO: chute solo con placas de distinto tamano ----------------
